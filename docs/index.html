@@ -143,7 +143,7 @@ const fact = t => `<span class="big" style="font-size:36px;display:block;margin-
 const results = [['var(--g)','Green','Printed.'],['var(--o)','Orange','Printed again, and counted.'],['var(--r)','Red','Unknown. Nothing prints.']];
 const result = t => `<span class="big">${t[1]}</span><br><span style="font-size:28px">${t[2]}</span>`;
 const say = (a, b) => `<span class="big">${a}</span><span class="t">${b}</span>`;
-const roles = [['Admin','Can do everything',['Adds people','Designs the label','Sets the rules','Says yes or no']],['Manager','Runs the jobs',['Makes jobs and lists','Prints and exports','Closes jobs','Asks before editing']],['Station','Scans and prints',['Scan a meter','Take the label','Stick it on']]];
+const roles = [['Admin','Can do everything',['Adds people','Designs the label','Sets the rules','Says yes or no','Makes packing lists']],['Manager','Runs the jobs',['Makes new jobs','Makes packing lists','Prints and exports','Closes jobs','Asks before editing']],['Station','Scans and prints',['Scan a meter','Take the label','Stick it on']]];
 const doors = [['Admin','The boss'],['Manager','The planner'],['Station','The doer']];
 const notes = [['A diary','Every action is written down. Nobody can erase a line.',90,280],['A spare copy','A backup every day. The last 30 are kept.',90,520],['No internet needed','It all stays on your office network.',1116,280],['Server off?','Printing waits until it is back, so every label is counted.',1116,520]];
 const key3 = [['--r','Who it is for'],['--y','The test numbers'],['--b','Which meter it is']];
@@ -245,7 +245,7 @@ top2 + H('Who can do what') +
 cols(i => F([null,543,1056][i], 225, [543,1056,null][i], null, C[i], 0, 'p'+i)) +
 M('i-key', 90, 268, 92, 92, key) + M('i-clip', 588, 268, 92, 92, clip) + M('i-scan', 1101, 268, 92, 92, scan) +
 roles.map((r,i)=>{ const x = [90,593,1106][i]; return A('up', x+110, 284, 280, r[0], 'big dk') + A('up', x, 396, 410, `<b>${r[1]}</b>`, 'n dk') +
-r[2].map((t,j)=>A('up', x, 482+j*76, 410, t, 'n dk')).join(''); }).join('') ,
+r[2].map((t,j)=>A('up', x, 474+j*74, 410, t, 'n dk')).join(''); }).join('') ,
 
 /* 11 */
 F(null, 225, null, 640, 'var(--plum)') + top2 + H('Big changes need a yes') +
@@ -340,7 +340,7 @@ packs.map((t,i)=>A('up', 50+i*365, 1226, 345, `<span class="big" style="font-siz
 P2 + Ht('Who can do what') + cols(i => F(null, 190+i*390, null, i === 2 ? null : 580+i*390, C[i], 0, 'p'+i)) +
 M('i-key', 50, 222, 88, 88, key) + M('i-clip', 50, 612, 88, 88, clip) + M('i-scan', 50, 1002, 88, 88, scan) +
 roles.map((r,i)=> A('up', 160, 238+i*390, 400, r[0], 'big dk') + A('up', 50, 336+i*390, 700, `<b>${r[1]}</b>`, 'n dk') +
-r[2].map((t,j)=>A('up', 50+(j%2)*350, 410+i*390+Math.floor(j/2)*62, 345, t, 'n dk')).join('')).join(''),
+r[2].map((t,j)=>A('up', 50+(j%2)*350, 398+i*390+Math.floor(j/2)*56, 345, t, 'n dk')).join('')).join(''),
 /* 11 */
 F(null, 360, null, 890, 'var(--plum)') + P2 + Ht('Big changes need a yes') + F(null, 190, null, 360, C[1], 0, 'p1') + M('i-clip', 65, 218, 115, 115, clip) + A('up', 225, 226, 450, say('Manager','asks'), 'n dk') +
 L(['M400 374V414'+down,'M400 826V866'+down], 'var(--paper)') + B('job', 50, 436, 700, 370, 'var(--paper)', 10) +
