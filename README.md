@@ -1,70 +1,69 @@
 # Print_RTR: a project story
-
+ 
 **Scan an electricity meter, get its test certificate on a label.** I designed this system for a real production line. This page
 tells what the problem was, what I decided and why.
-
+ 
 *There is no code here: it belongs to the company, so it stays private. Every name and number in the
 presentation and the screenshots is made up.*
-
+ 
 ![A station after a scan: the label is printed](docs/screenshots/station-printed.png)
-
-**Start with the animated presentation.** It explains the idea in 14 short slides, without technical words. The link is under
-**About** on this page.
-
+ 
+**[Start with the animated presentation](https://ag-cs-engineer.github.io/Print_RTR/).** It explains the idea in 14 short slides, without technical words.
+ 
 ## The problem
-
+ 
 Every meter needs its own certificate label before it is packed. The template was fixed, but the serial number, customer and
 order details were changed by hand for each batch. That was slow, and two mistakes were easy to make and hard to find later:
-
+ 
 - a wrong serial, so a meter gets the wrong certificate
 - the same serial in two orders
-
+ 
 ## The solution
-
+ 
 The office enters an order once: the customer, the details, and the first and last serial. A server prepares the certificate of
 every meter in that range. At the packing line a worker scans the meter, and its label prints. Nobody types or chooses
 anything there.
-
+ 
 ```mermaid
 flowchart LR
   O[Office enters an order] --> S[Server prepares every certificate]
   S --> L[Worker scans a meter]
   L --> P[Its label prints and is counted]
 ```
-
+ 
 There are three kinds of users. A **station** scans and prints. A **manager** plans the orders. An **admin** designs the label,
 sets the rules and approves changes.
-
+ 
 ## Screens
-
+ 
 **Station: scan and print**
-
+ 
 | | |
 |---|---|
 | ![Printed](docs/screenshots/station-printed.png) A known meter: its label prints | ![Unknown serial](docs/screenshots/station-unknown.png) An unknown serial: nothing prints |
-
+ 
 **Manager: plan the orders**
-
+ 
 | | |
 |---|---|
 | ![Manager orders](docs/screenshots/manager-jobs.png) Orders. A manager can close one, but must ask before editing | ![Notifications](docs/screenshots/manager-notifications.png) The answers to those requests, with the changes in red |
-
+ 
 **Admin: set the rules**
-
+ 
 | | |
 |---|---|
 | ![Orders](docs/screenshots/jobs.png) Orders, with the exact label that will print | ![Overlap](docs/screenshots/new-job-overlap.png) A new order: serials already in use are found while typing |
 | ![Requests](docs/screenshots/requests.png) Approvals: old and new side by side | ![Counts](docs/screenshots/counts.png) Counts: every print and reprint |
 | ![Designer](docs/screenshots/designer.png) The label designer | ![Server](docs/screenshots/server.png) The server: connected PCs, backups and its log |
-
+ 
 **Server: runs quietly in the background**
-
+ 
 ![Server window](docs/screenshots/server-window.png)
-
+ 
 The test values on the labels are simulated for this demo.
-
+ 
 ## The decisions I am most proud of
-
+ 
 | Decision | Why |
 |---|---|
 | The serial comes from the meter's QR code | Typing at the line is where mistakes start |
@@ -75,17 +74,18 @@ The test values on the labels are simulated for this demo.
 | If the server is down, printing stops | A short stop is better than labels nobody counted |
 | Updates install when a PC is idle, and undo themselves if they fail | An update must never stop the line |
 | Every action is recorded | When something is wrong, the question is what happened, not who to blame |
-
+ 
 ## What can still go wrong
-
+ 
 The system cannot know that the office typed the wrong customer, or that a worker put a good label on the wrong meter. So it limits
 the damage: a preview before printing, approval for edits, and a record of every change.
-
+ 
 ## My part, and what AI did
-
+ 
 **Mine:** the problem and the workflow, the rules, the choices between options, testing, and sending work back until
 it behaved as it should.
-
+ 
 **AI's:** an AI assistant (Claude) wrote most of the code, and helped write this page and the presentation, under my direction.
-
-I am still building my own coding skills, and I am happy to talk through how the system works and why.
+ 
+I am happy to talk through how the system works and why.
+ 
