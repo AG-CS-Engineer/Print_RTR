@@ -151,7 +151,7 @@ const sw = (c, s = 28) => `<i style="display:inline-block;width:${s}px;height:${
 const hl = (x, y, w, h, c) => `<div data-a="wipe" class="hl" style="${at(x,y,w,h)}background:var(${c})"></div>`;
 /* ---------- the links on the last slide ----------
    On GitHub Pages (name.github.io) the GitHub name and the repository come from the address by themselves. OWNER and REPO are for everywhere else. */
-const OWNER = '', REPO = 'print-rtr';
+const OWNER = 'AG-CS-Engineer', REPO = 'Print_RTR';
 const owner = (location.hostname.match(/^([a-z0-9-]+)\.github\.io$/i) || [])[1] || OWNER;
 const part = location.pathname.split('/')[1] || '', repo = location.hostname.endsWith('.github.io') && part && !/\.html?$/i.test(part) ? part : REPO;
 const profileUrl = 'https://github.com/' + owner, repoUrl = profileUrl + (owner ? '/' + repo : '');
