@@ -150,10 +150,11 @@ const key3 = [['--r','Who it is for'],['--y','The test numbers'],['--b','Which m
 const sw = (c, s = 28) => `<i style="display:inline-block;width:${s}px;height:${s}px;background:var(${c});margin-right:18px;vertical-align:-3px"></i>`;
 const hl = (x, y, w, h, c) => `<div data-a="wipe" class="hl" style="${at(x,y,w,h)}background:var(${c})"></div>`;
 /* ---------- the links on the last slide ----------
-   On GitHub Pages (name.github.io) the GitHub name comes from the address by itself. OWNER is for everywhere else. */
+   On GitHub Pages (name.github.io) the GitHub name and the repository come from the address by themselves. OWNER and REPO are for everywhere else. */
 const OWNER = '', REPO = 'print-rtr';
 const owner = (location.hostname.match(/^([a-z0-9-]+)\.github\.io$/i) || [])[1] || OWNER;
-const profileUrl = 'https://github.com/' + owner, repoUrl = profileUrl + (owner ? '/' + REPO : '');
+const part = location.pathname.split('/')[1] || '', repo = location.hostname.endsWith('.github.io') && part && !/\.html?$/i.test(part) ? part : REPO;
+const profileUrl = 'https://github.com/' + owner, repoUrl = profileUrl + (owner ? '/' + repo : '');
 const out = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="draw" d="M8 16L18 6M9 6h9v9" style="stroke-width:3"/></svg>';
 const link = (url, text, cls = '') => `<a class="go ${cls}" href="${url}" target="_blank" rel="noopener">${text}${out}</a>`;
 const story = `<svg viewBox="0 0 640 470" aria-hidden="true"><rect width="640" height="470" rx="22" fill="#fbf5f1"/><path d="M604 0h14a22 22 0 0 1 22 22v426a22 22 0 0 1-22 22h-14z" fill="#dfcdc6"/><path d="M0 22a22 22 0 0 1 22-22h582v62H0z" fill="#2a1018"/>
