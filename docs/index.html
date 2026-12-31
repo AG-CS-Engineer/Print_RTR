@@ -236,7 +236,7 @@ A('up', 90, 762, 1420, `<span class="big">No typing. No choosing.</span><br>The 
 
 /* 9 */
 F(null, 225, 770, null, 'var(--y)', '0 260px 0 0') + top2 + H('Pack the boxes, get the list') + boxes(90, 285, 180, 205, 180) +
-A('up', 90, 672, 620, say('Type the first and last serial', 'and how many meters go in a box.'), 'n dk') +
+A('up', 90, 672, 620, say('Pick the order', 'and type how many go in a box.'), 'n dk') +
 B('job', 860, 262, 650, 420, 'var(--paper)', 10) + A('up', 860, 282, 650, 'Packing list', 'big dk c') + list(885, 345, 600, 45) +
 packs.map((t,i)=>A('up', 860+i*340, 722, 315, `<span class="big" style="font-size:38px">${t[0]}</span><span class="s">${t[1]}</span>`)).join(''),
 
@@ -333,7 +333,7 @@ results.map((t,i)=>F(null, 640+i*156, null, 640+(i+1)*156, t[0], 0, 'p'+i)+A('up
 A('up', 50, 1146, 700, say('No typing. No choosing.','The app finds the right job by itself.')),
 /* 9 */
 F(null, 250, null, 800, 'var(--y)') + P2 + Ht('Pack the boxes, get the list', 'width:520px') + boxes(75, 280, 185, 232, 180) +
-A('up', 50, 662, 700, say('Type the first and last serial', 'and how many go in a box.'), 'n dk c') +
+A('up', 50, 662, 700, say('Pick the order', 'and type how many go in a box.'), 'n dk c') +
 B('job', 60, 838, 680, 370, 'var(--paper)', 10) + list(85, 848, 630, 49) +
 packs.map((t,i)=>A('up', 50+i*365, 1226, 345, `<span class="big" style="font-size:36px">${t[0]}</span><span class="s" style="font-size:26px">${t[1]}</span>`)).join(''),
 /* 10 */

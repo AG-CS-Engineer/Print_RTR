@@ -25,8 +25,8 @@ The office enters an order once: the customer, the details, and the first and la
 every meter in that range. At the packing line a worker scans the meter, and its label prints. Nobody types or chooses
 anything there.
 
-When the meters go into boxes, the office types the first and last serial and how many meters go in a box. The app writes the
-packing list: which serials are in which box, with totals, as a PDF.
+When the meters go into boxes, the office picks the order and types how many meters go in a box. The app fills in the date and
+the serials, counts the boxes, and writes the packing list: which serials are in which box, with totals, as a PDF.
 
 ```mermaid
 flowchart LR
@@ -55,11 +55,10 @@ sets the rules and approves changes.
 
 **Packing list: say what is in every box** (managers and admins)
 
-![Packing list](docs/screenshots/packing-list.png)
-
 | | |
 |---|---|
-| ![Count does not fit](docs/screenshots/packing-count.png) The boxes hold 10 meters too many: no list until it fits | ![History](docs/screenshots/packing-history.png) The history: who made which list, and its PDF |
+| ![Order number](docs/screenshots/packing-order.png) Typing a part of the order number shows the orders that fit | ![Packing list](docs/screenshots/packing-list.png) The date, serials and box count fill in, and the list appears |
+| ![Meters left over](docs/screenshots/packing-count.png) Five meters would be left over: no list until it fits, and the app says which quantity would | ![History](docs/screenshots/packing-history.png) The history: who made which list, and its PDF |
 
 **Admin: set the rules**
 
@@ -80,6 +79,7 @@ The test values on the labels are simulated for this demo.
 | Decision | Why |
 |---|---|
 | The serial comes from the meter's QR code | Typing at the line is where mistakes start |
+| What the app already knows, it fills in: the date, the serials, the number of boxes | Every box nobody types is a box nobody gets wrong |
 | Overlapping serials are refused while you type, for all customers | It is cheaper to stop a mistake than to find it on a packed meter |
 | A packing list must match a real order, and its boxes must add up exactly | A wrong list is found before the boxes leave, not by the customer |
 | Certificates are prepared before they are needed | A worker should never wait for the computer |
@@ -98,8 +98,7 @@ a meter went into the wrong box. So it limits the damage: a preview before print
 
 **Mine:** the problem and the workflow, the rules, the choices between options, testing, and sending work back until
 it behaved as it should.
- 
+
 **AI's:** an AI assistant (Claude) wrote most of the code, and helped write this page and the presentation, under my direction.
- 
-I am happy to talk through how the system works and why.
- 
+
+I am still building my own coding skills, and I am happy to talk through how the system works and why.
