@@ -96,9 +96,9 @@ a meter went into the wrong box. So it limits the damage: a preview before print
 
 ## My part, and what AI did
 
-**Mine:** the problem and the workflow, the rules, the choices between options, testing, and sending work back until
+**Mine:** the problem and the workflow, the rules, the choices between options, testing and sending work back until
 it behaved as it should.
 
 **AI's:** an AI assistant (Claude) wrote most of the code, and helped write this page and the presentation, under my direction.
 
-I am still building my own coding skills, and I am happy to talk through how the system works and why.
+I am happy to talk through how the system works and why.
