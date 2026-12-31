@@ -94,28 +94,11 @@ The test values on the labels are simulated for this demo.
 The system cannot know that the office typed the wrong customer, that a worker put a good label on the wrong meter, or that
 a meter went into the wrong box. So it limits the damage: a preview before printing, approval for edits, and a record of every change.
 
-## How the presentation page is built
-
-Plain HTML, CSS and JavaScript, with no framework and no build step. The one library is [GSAP](https://gsap.com), for the animation.
-
-| File in `docs/` | What it does |
-|---|---|
-| `index.html` | The empty page, and the order in which the files load |
-| `css/style.css` | Colours, fonts and how things look |
-| `js/drawings.js` | The pictures: meter, label, server, scanner, all as SVG |
-| `js/blocks.js` | Small functions that each make one piece of a slide |
-| `js/slides-wide.js`, `js/slides-phone.js` | The 15 slides, once for computers and once for phones |
-| `js/motion.js` | Moves from one slide to the next. Things that are on both slides glide to their new place |
-| `js/overview.js` | All slides on one screen |
-| `js/controls.js` | Keyboard, mouse, touch, screen size and fullscreen |
-
-It respects the "reduce motion" setting of a device, and every slide has its own link, for example `#slide-9`.
-
 ## My part, and what AI did
 
 **Mine:** the problem and the workflow, the rules, the choices between options, testing, and sending work back until
 it behaved as it should.
 
-**AI's:** an AI assistant (Claude) wrote most of the code, and most of the presentation's code, and helped write this page, under my direction.
+**AI's:** an AI assistant (Claude) wrote most of the code under my direction.
 
 I am happy to talk through how the system works and why.
