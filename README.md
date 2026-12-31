@@ -118,4 +118,4 @@ it behaved as it should.
 
 **AI's:** an AI assistant (Claude) wrote most of the code, and most of the presentation's code, and helped write this page, under my direction.
 
-I am still building my own coding skills, and I am happy to talk through how the system works and why.
+I am happy to talk through how the system works and why.
